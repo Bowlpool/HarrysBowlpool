@@ -16,7 +16,7 @@ COPY . .
 RUN yarn build
 
 # Stage 2
-FROM nginx:1.27.3 as nginx
+FROM nginx:1.30.9 as nginx
 
 WORKDIR /usr/share/nginx/html
 
