@@ -4,9 +4,9 @@ FROM node:21.7.3-bookworm-slim as base
 
 WORKDIR /home/node/app
 
-COPY package*.json ./
+COPY package.json yarn.lock ./
 
-RUN yarn
+RUN yarn install --frozen-lockfile
 
 COPY . .
 
