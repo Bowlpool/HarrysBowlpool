@@ -41,7 +41,7 @@ export const SettingsModal: React.FC<settingsModalProps> = (props) => {
   });
   useEffect(() => {
     bpr.getPlayerData(2023).then((data: Player[]) => setPlayerData(data));
-  }, [2022]);
+  }, []);
 
   const handleChange = (event: SelectChangeEvent) => {
     setPlayerName(event.target.value as string);
