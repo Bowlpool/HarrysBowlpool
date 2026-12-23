@@ -26,10 +26,10 @@ export function Homepage() {
   return (
     <>
       <Grid container>
-        <Grid item xs={4}>
+        <Grid size={4}>
           <h3 className="m-2">Harry's Bowlpool</h3>
         </Grid>
-        <Grid item xs={4}>
+        <Grid size={4}>
           <Tooltip title="Enable this slider to hide the bowl game name, date and each team's record">
             <FormControlLabel
               name="switchBowlGameDetails"
@@ -38,7 +38,7 @@ export function Homepage() {
             />
           </Tooltip>
         </Grid>
-        <Grid item xs={4}>
+        <Grid size={4}>
           <Tooltip title="Click to edit Settings">
             <FormControlLabel
               name="settingsModal"
@@ -53,7 +53,7 @@ export function Homepage() {
             />
           </Tooltip>
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <BowlpoolTable
             year={2023}
             hideBowlData={checked}
