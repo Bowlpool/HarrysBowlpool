@@ -1,0 +1,41 @@
+name: Build and test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Server, Web]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Yarn
+        run: npm install --global yarn@1.22.22
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Build
+        run: yarn build
+        env:
+          CI: true
+      - name: Test Server
+        if: matrix.project == 'Server'
+        run: yarn test --runInBand --watch=false --no-watchman --testPathPattern=src/tests
+      - name: Test Web
+        if: matrix.project == 'Web'
+        run: yarn test --runInBand --watch=false --no-watchman --passWithNoTests
+        env:
+          CI: true
